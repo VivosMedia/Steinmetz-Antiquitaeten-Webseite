@@ -849,6 +849,39 @@
     }
     .footer-bottom-links a:hover { color: var(--gold); }
 
+    /* ─── KUNDENSTIMMEN ─────────────────────────────────────────────────── */
+    #kundenstimmen { background: #fff; padding: 90px 40px; }
+    .stimmen-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+    .stimmen-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      font-weight: 500;
+      color: var(--brown);
+      line-height: 1.25;
+      margin-bottom: 40px;
+    }
+    .stimmen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; text-align: left; }
+    .stimmen-grid figure {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 32px;
+      background: var(--cream);
+      border-top: 2px solid var(--gold);
+    }
+    .stimmen-sterne { color: var(--gold); letter-spacing: 0.15em; margin-bottom: 14px; }
+    .stimmen-grid blockquote { margin: 0 0 20px; font-size: 1rem; line-height: 1.8; color: var(--brown); }
+    .stimmen-grid figcaption { margin-top: auto; font-weight: 700; font-size: 0.9rem; color: var(--brown); }
+    .stimmen-grid figcaption span { font-weight: 400; }
+    .stimmen-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 32px; margin-top: 36px; }
+    .stimmen-links a { color: var(--brown); text-decoration: underline; text-underline-offset: 4px; }
+    .stimmen-hinweis { max-width: 620px; margin: 24px auto 0; font-size: 0.8rem; line-height: 1.6; color: var(--brown); opacity: 0.8; }
+    @media (max-width: 768px) {
+      #kundenstimmen { padding: 64px 24px; }
+      .stimmen-grid { grid-template-columns: 1fr; }
+      .stimmen-grid figure { padding: 26px 22px; }
+    }
+
     /* ─── STANDORTE ─────────────────────────────────────────────────────── */
     #standorte { background: var(--cream); padding: 90px 40px; }
     .standorte-inner { max-width: 860px; margin: 0 auto; text-align: center; }
@@ -1295,6 +1328,32 @@
         </div>
       </a>
 
+    </div>
+  </section>
+
+  <!-- ═══ KUNDENSTIMMEN ═════════════════════════════════════════════════════ -->
+  <!-- Bewusst ohne Review-Markup: Google wertet eigene Bewertungen auf der eigenen Seite nicht. -->
+  <section id="kundenstimmen" aria-label="Kundenstimmen">
+    <div class="stimmen-inner fade-up">
+      <span class="section-label">Kundenstimmen</span>
+      <h2>Das sagen Kunden</h2>
+      <div class="stimmen-grid">
+        <figure>
+          <div class="stimmen-sterne" role="img" aria-label="5 von 5 Sternen">★★★★★</div>
+          <blockquote>„Ein kleiner, aber feiner Laden! Der Verkäufer, ich vermute mal Herr Steinmetz, ist sehr nett und scheint viel über seine Waren zu wissen, man kann sich mit ihm nett unterhalten. […] Ich bin mit meinem Fund sehr zufrieden und komme gerne wieder.“</blockquote>
+          <figcaption>Veitno <span>· Google-Bewertung</span></figcaption>
+        </figure>
+        <figure>
+          <div class="stimmen-sterne" role="img" aria-label="5 von 5 Sternen">★★★★★</div>
+          <blockquote>„Schöner Laden, netter Inhaber! Ich habe einen wunderschönen lila venezianischen Glasspiegel gekauft […]“</blockquote>
+          <figcaption>Kayoko O. <span>· Google-Bewertung, aus dem Englischen übersetzt</span></figcaption>
+        </figure>
+      </div>
+      <p class="stimmen-links">
+        <a href="https://maps.app.goo.gl/wUWpqdcy3HDLcWY67" target="_blank" rel="noopener">Alle Bewertungen bei Google ansehen</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJS2u7itCOsUcR5DO6z9Kr7VE" target="_blank" rel="noopener">Bewertung schreiben</a>
+      </p>
+      <p class="stimmen-hinweis">Auswahl aus den Bewertungen bei Google, teilweise gekürzt. Ob sie von Personen stammen, die bei mir gekauft haben, wird nicht überprüft.</p>
     </div>
   </section>
 
