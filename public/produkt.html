@@ -10,12 +10,14 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Objekt – Steinmetz Antiquitäten Hamburg</title>
   <meta name="description" content="Antikes Einzelstück von Steinmetz Antiquitäten Hamburg – persönlich kuratiert von Jon Steinmetz." />
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="noindex, follow">
   <link rel="preload" as="font" type="font/woff2" href="fonts/S6uyw4BMUTPHjx4wXg.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css" />
   <link rel="stylesheet" href="steinmetz-kategorie.css" />
   <style>
+    .breadcrumb-bar { padding-top: 84px; } /* sonst vom fixierten Menü verdeckt */
+
     /* ─── Product Detail Page ────────────────────────────────────────────── */
     .product-section {
       padding: 56px 40px 110px;
@@ -172,7 +174,7 @@
       padding: 60px 24px;
       border: 1px dashed rgba(201, 168, 76, 0.3);
     }
-    .product-notfound h2 {
+    .product-notfound h1 {
       font-family: 'Playfair Display', serif;
       font-size: 1.6rem;
       color: var(--brown);
@@ -190,6 +192,8 @@
       .product-image-box, .product-image-box img { max-height: 60vh; }
       .product-section { padding: 40px 20px 80px; }
     }
+    /* Platz fürs Foto reservieren, damit der Text beim Laden nicht springt */
+    @media (max-width: 900px) { .product-image-box { min-height: min(74vh, 110vw); } }
   </style>
   <script defer src="analytics.js"></script>
 </head>
@@ -222,9 +226,9 @@
   </section>
 
   <section class="cta-banner">
-    <div class="cta-banner-inner fade-up">
+    <div class="cta-banner-inner">
       <span class="cta-banner-eyebrow">Persönliche Beratung</span>
-      <h2>Sie suchen etwas Besonderes?<br><em>Wir helfen Ihnen persönlich.</em></h2>
+      <h2>Sie suchen etwas Besonderes?<br><em>Ich helfe Ihnen persönlich.</em></h2>
       <a href="kontakt" class="btn-gold-lg">Jetzt anfragen</a>
     </div>
   </section>
@@ -257,7 +261,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2024 Steinmetz Antiquitäten Hamburg.</p>
+      <p>&copy; Steinmetz Antiquitäten Hamburg.</p>
       <div class="footer-bottom-links"><a href="impressum">Impressum</a><a href="kontakt">Kontakt</a><a href="admin.html">Verwaltung</a></div>
     </div>
   </footer>
@@ -270,167 +274,11 @@
       navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    const BASE = 'https://www.steinmetz-antiquitaeten.de';
+  </script>
 
-    const CAT_LABELS = {
-      kommoden:'Kommoden', lampen:'Lampen', dekoration:'Dekoration',
-      tische:'Tische', sitzmoebel:'Sitzmöbel', sekretaere:'Sekretäre',
-      schraenke:'Schränke', angebote:'Angebote'
-    };
-    const CAT_SINGULAR = {
-      kommoden:'Kommode', lampen:'Lampe', dekoration:'Dekorationsobjekt',
-      tische:'Tisch', sitzmoebel:'Sitzmöbel', sekretaere:'Sekretär',
-      schraenke:'Schrank', angebote:'Antiquität'
-    };
-
-    const PLACEHOLDER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">'
-      + '<rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10" r="1.5"/>'
-      + '<path d="M21 15l-5-5-9 9"/></svg>';
-
-    function esc(s) {
-      return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    function setMeta(attr, key, content) {
-      let el = document.querySelector(`meta[${attr}="${key}"]`);
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    }
-
-    function setCanonical(url) {
-      let el = document.querySelector('link[rel="canonical"]');
-      if (!el) {
-        el = document.createElement('link');
-        el.setAttribute('rel', 'canonical');
-        document.head.appendChild(el);
-      }
-      el.setAttribute('href', url);
-    }
-
-    function setProductJsonLd(data) {
-      let el = document.getElementById('productJsonLd');
-      if (!el) {
-        el = document.createElement('script');
-        el.type = 'application/ld+json';
-        el.id = 'productJsonLd';
-        document.head.appendChild(el);
-      }
-      el.textContent = JSON.stringify(data);
-    }
-
-    function renderNotFound() {
-      setMeta('name', 'robots', 'noindex, follow');
-      document.getElementById('productContent').innerHTML = `
-        <div class="product-notfound">
-          <h2>Objekt nicht gefunden</h2>
-          <p>Dieses Stück ist nicht mehr verfügbar oder wurde bereits verkauft.</p>
-          <a href="/" class="btn-gold-lg">Zur Startseite</a>
-        </div>`;
-    }
-
-    function renderProduct(cat, product) {
-      const label     = CAT_LABELS[cat] || cat;
-      const singular   = CAT_SINGULAR[cat] || label;
-      const pageUrl    = `${BASE}/produkt?cat=${encodeURIComponent(cat)}&id=${encodeURIComponent(product.id || '')}`;
-      const imgUrl     = product.img ? `${BASE}/${product.img}` : `${BASE}/Gemini%20Generated%20Image%20Wohnzimmer.jpg`;
-      const title      = `${product.name} – antike ${singular} | Steinmetz Antiquitäten Hamburg`;
-      const desc       = (product.desc ? `${product.name}, ${product.desc}` : product.name)
-        + ` – antike ${singular} bei Steinmetz Antiquitäten Hamburg. Jetzt persönlich anfragen!`;
-      const altText    = (product.desc ? `${product.name}, ${product.desc}` : product.name)
-        + ` – antike ${singular} bei Steinmetz Antiquitäten Hamburg`;
-
-      document.title = title;
-      document.getElementById('breadcrumbCat').textContent = label;
-      document.getElementById('breadcrumbCat').href = `${cat}`;
-      document.getElementById('breadcrumbName').textContent = product.name;
-
-      setMeta('name', 'description', desc);
-      setMeta('name', 'robots', 'index, follow');
-      setCanonical(pageUrl);
-      setMeta('property', 'og:type', 'product');
-      setMeta('property', 'og:url', pageUrl);
-      setMeta('property', 'og:title', title);
-      setMeta('property', 'og:description', desc);
-      setMeta('property', 'og:image', imgUrl);
-      setMeta('name', 'twitter:card', 'summary_large_image');
-      setMeta('name', 'twitter:title', title);
-      setMeta('name', 'twitter:description', desc);
-      setMeta('name', 'twitter:image', imgUrl);
-
-      setProductJsonLd({
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: product.name,
-        description: product.desc || undefined,
-        image: product.img ? imgUrl : undefined,
-        url: pageUrl,
-        category: label,
-        itemCondition: 'https://schema.org/UsedCondition',
-        brand: { '@type': 'Organization', name: 'Steinmetz Antiquitäten' },
-      });
-
-      const imageHtml = product.img
-        ? `<div class="product-image-box"><img src="${esc(product.img)}" alt="${esc(altText)}" loading="eager" decoding="async"></div>`
-        : `<div class="product-image-placeholder">${PLACEHOLDER_SVG}<span>Foto folgt in K&uuml;rze</span></div>`;
-
-      const descHtml = product.desc
-        ? `<p class="product-desc">${esc(product.desc)}</p>`
-        : `<p class="product-desc-empty">Keine weitere Beschreibung hinterlegt – gerne mehr Details auf Anfrage.</p>`;
-
-      document.getElementById('productContent').innerHTML = `
-        <a href="${cat}" class="product-back">
-          <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-          Zurück zu ${esc(label)}
-        </a>
-        <div class="product-inner">
-          <div class="product-image-frame fade-up">${imageHtml}</div>
-          <div class="product-details fade-up delay-1">
-            <span class="product-cat-label">${esc(label)}</span>
-            <h1 class="product-title">${esc(product.name)}</h1>
-            ${descHtml}
-            <hr class="product-divider">
-            <div class="product-actions">
-              <a href="kontakt" class="btn-gold-lg">Persönlich anfragen</a>
-            </div>
-            <div class="product-note">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              <p>Antiquitäten sind Einzelstücke – bitte fragen Sie nach Verfügbarkeit, Maßen und Preis.</p>
-            </div>
-          </div>
-        </div>`;
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-      }, { threshold: 0.05 });
-      document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-    }
-
-    function findProduct(data, cat, id) {
-      const list = data[cat];
-      if (!Array.isArray(list)) return null;
-      return list.find(p => p.id === id) || null;
-    }
-
-    const params = new URLSearchParams(location.search);
-    const cat = params.get('cat');
-    const id  = params.get('id');
-
-    if (!cat || !id) {
-      renderNotFound();
-    } else {
-      fetch('./products.json?' + Date.now())
-        .then(r => r.ok ? r.json() : Promise.reject())
-        .then(data => {
-          const product = findProduct(data, cat, id);
-          if (product) renderProduct(cat, product);
-          else renderNotFound();
-        })
-        .catch(() => renderNotFound());
-    }
+  <script type="module">
+    import { initProduct } from './katalog.mjs';
+    initProduct();
   </script>
 </body>
 </html>

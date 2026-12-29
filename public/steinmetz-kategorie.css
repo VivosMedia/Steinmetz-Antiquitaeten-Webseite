@@ -311,7 +311,7 @@ body::after {
   padding-top: 40px;
   border-top: 1px solid rgba(201, 168, 76, 0.2);
 }
-.category-info-text h3 {
+.category-info-text h2 {
   font-family: 'Playfair Display', serif;
   font-size: 1.15rem;
   font-weight: 500;
@@ -623,4 +623,19 @@ img.product-card-img-inner {
 @media (max-width: 480px) {
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-inner { grid-template-columns: 1fr; }
+}
+
+/* Hinweis bei leerer Kategorie */
+.product-grid-empty { grid-column: 1 / -1; padding: 40px 24px; text-align: center; color: var(--brown); }
+.product-grid-empty a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Tablets: Menü einklappen, bevor es rechts abgeschnitten wird */
+@media (max-width: 1240px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column; align-items: flex-start;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(26, 15, 8, 0.98); padding: 24px; gap: 18px;
+  }
+  .nav-hamburger { display: flex; padding: 12px; margin: -12px; }
 }

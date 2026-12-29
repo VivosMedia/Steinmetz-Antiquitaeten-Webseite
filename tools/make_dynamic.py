@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# STILLGELEGT: Ersetzt durch tools/build-seo.mjs (läuft automatisch bei jedem Build).
+# Dieses Skript würde aktuelle Titel, Texte und Produktdaten mit alten Ständen überschreiben.
+raise SystemExit("Stillgelegt – bitte tools/build-seo.mjs verwenden.")
+
 """Replaces the static product grid in each category page with dynamic loading from products.json."""
 import re, json, os
 

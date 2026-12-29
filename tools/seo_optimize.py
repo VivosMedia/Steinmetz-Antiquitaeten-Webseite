@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# STILLGELEGT: Ersetzt durch tools/build-seo.mjs (läuft automatisch bei jedem Build).
+# Dieses Skript würde aktuelle Titel, Texte und Produktdaten mit alten Ständen überschreiben.
+raise SystemExit("Stillgelegt – bitte tools/build-seo.mjs verwenden.")
+
 """Comprehensive SEO optimization for all Steinmetz Antiquitäten pages.
 
 Regenerates title/description/canonical/OG/Twitter tags and JSON-LD

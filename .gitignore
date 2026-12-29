@@ -7,3 +7,4 @@ __pycache__/
 next-env.d.ts
 .vercel
 .env*
+public/objekt/

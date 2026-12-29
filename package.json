@@ -4,6 +4,9 @@
   "private": true,
   "description": "Steinmetz Antiquitäten Hamburg – statische Website mit Node-Tooling für serverseitige Funktionen (z. B. E-Mail-Versand via Resend).",
   "license": "UNLICENSED",
+  "scripts": {
+    "build": "node tools/build-seo.mjs && next build"
+  },
   "dependencies": {
     "next": "^16.2.10",
     "react": "^19.2.7",

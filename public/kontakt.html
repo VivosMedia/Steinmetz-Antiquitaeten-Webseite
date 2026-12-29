@@ -8,8 +8,8 @@
   <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>Kontakt & Öffnungszeiten | Steinmetz Antiquitäten</title>
-  <meta name="description" content="Steinmetz Antiquitäten Hamburg – Uhlenhorster Weg 14, 22085 Hamburg. Mi–Fr 15–18 Uhr, Sa 11–13 Uhr. Tel: (0)172 450 23 87 · jetzt anfragen!" />
+  <title>Kontakt &amp; Öffnungszeiten | Steinmetz Antiquitäten Hamburg</title>
+  <meta name="description" content="Steinmetz Antiquitäten, Uhlenhorster Weg 14, 22085 Hamburg. Mi–Fr 15–18 Uhr, Sa 11–13 Uhr. Rufen Sie Jon Steinmetz an: (0)172 450 23 87." />
   <link rel="preload" as="font" type="font/woff2" href="fonts/S6uyw4BMUTPHjx4wXg.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css" />
@@ -183,6 +183,8 @@
 
     .contact-card-text {
       flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .contact-card-label {
       font-family: 'Lato', sans-serif;
@@ -315,7 +317,7 @@
     /* ── Responsive ─────────────────────────────────────────────────────── */
     @media (max-width: 768px) {
       .contact-inner {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 52px;
       }
       .contact-section { padding: 60px 24px 80px; }
@@ -329,13 +331,95 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Steinmetz Antiquitäten Hamburg">
   <meta property="og:url" content="https://www.steinmetz-antiquitaeten.de/kontakt">
-  <meta property="og:title" content="Kontakt & Öffnungszeiten | Steinmetz Antiquitäten">
-  <meta property="og:description" content="Steinmetz Antiquitäten Hamburg – Uhlenhorster Weg 14, 22085 Hamburg. Mi–Fr 15–18 Uhr, Sa 11–13 Uhr. Tel: (0)172 450 23 87 · jetzt anfragen!">
-  <meta property="og:image" content="https://www.steinmetz-antiquitaeten.de/Gemini%20Generated%20Image%20Wohnzimmer.jpg">
+  <meta property="og:title" content="Kontakt &amp; Öffnungszeiten | Steinmetz Antiquitäten Hamburg">
+  <meta property="og:description" content="Steinmetz Antiquitäten, Uhlenhorster Weg 14, 22085 Hamburg. Mi–Fr 15–18 Uhr, Sa 11–13 Uhr. Rufen Sie Jon Steinmetz an: (0)172 450 23 87.">
+  <meta property="og:image" content="https://www.steinmetz-antiquitaeten.de/images/products/P1040460-0d2cd6bdfdda.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kontakt & Öffnungszeiten | Steinmetz Antiquitäten">
-  <meta name="twitter:description" content="Steinmetz Antiquitäten Hamburg – Uhlenhorster Weg 14, 22085 Hamburg. Mi–Fr 15–18 Uhr, Sa 11–13 Uhr. Tel: (0)172 450 23 87 · jetzt anfragen!">
-  <meta name="twitter:image" content="https://www.steinmetz-antiquitaeten.de/Gemini%20Generated%20Image%20Wohnzimmer.jpg">
+  <meta name="twitter:title" content="Kontakt &amp; Öffnungszeiten | Steinmetz Antiquitäten Hamburg">
+  <meta name="twitter:description" content="Steinmetz Antiquitäten, Uhlenhorster Weg 14, 22085 Hamburg. Mi–Fr 15–18 Uhr, Sa 11–13 Uhr. Rufen Sie Jon Steinmetz an: (0)172 450 23 87.">
+  <meta name="twitter:image" content="https://www.steinmetz-antiquitaeten.de/images/products/P1040460-0d2cd6bdfdda.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FurnitureStore",
+  "@id": "https://www.steinmetz-antiquitaeten.de/#laden",
+  "name": "Steinmetz Antiquitäten",
+  "description": "Antike Möbel, Biedermeier, Lampen und Dekoration in Hamburg und Schleswig-Holstein, persönlich ausgesucht von Jon Steinmetz.",
+  "url": "https://www.steinmetz-antiquitaeten.de/",
+  "logo": "https://www.steinmetz-antiquitaeten.de/apple-touch-icon.png",
+  "image": [
+    "https://www.steinmetz-antiquitaeten.de/images/products/P1040460-0d2cd6bdfdda.jpg",
+    "https://www.steinmetz-antiquitaeten.de/images/kategorien/sekretaere.jpg",
+    "https://www.steinmetz-antiquitaeten.de/images/kategorien/dekoration.jpg"
+  ],
+  "telephone": "+491724502387",
+  "email": "info@steinmetz-antiquitaeten.de",
+  "priceRange": "€€€",
+  "founder": {
+    "@type": "Person",
+    "name": "Jon Steinmetz"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Uhlenhorster Weg 14",
+    "postalCode": "22085",
+    "addressLocality": "Hamburg",
+    "addressRegion": "Hamburg",
+    "addressCountry": "DE"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 53.5685,
+    "longitude": 10.0177
+  },
+  "hasMap": "https://www.google.com/maps/search/Uhlenhorster+Weg+14+22085+Hamburg",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "15:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "11:00",
+      "closes": "13:00"
+    }
+  ],
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Hamburg"
+    },
+    {
+      "@type": "State",
+      "name": "Schleswig-Holstein"
+    }
+  ],
+  "department": {
+    "@type": "FurnitureStore",
+    "name": "Steinmetz Antiquitäten – Lagerverkauf Ahrensfelde",
+    "telephone": "+491724502387",
+    "image": "https://www.steinmetz-antiquitaeten.de/images/products/P1040460-0d2cd6bdfdda.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Teichstraße 5",
+      "postalCode": "22926",
+      "addressLocality": "Ahrensburg",
+      "addressRegion": "Schleswig-Holstein",
+      "addressCountry": "DE"
+    }
+  },
+  "sameAs": [
+    "https://www.instagram.com/jon_steinmetz_kunsthandel/"
+  ]
+}
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -346,7 +430,7 @@
       "name": "Kaufen Sie auch Antiquitäten an?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Aktuell kaufen wir nur selten Möbelstücke an, eine Anfrage können Sie uns aber jederzeit stellen – gerne mit Fotos und Maßen, wir melden uns mit einer ehrlichen Einschätzung zurück."
+        "text": "Aktuell kaufe ich nur selten Möbelstücke an, eine Anfrage können Sie mir aber jederzeit stellen – gerne mit Fotos und Maßen, ich melde mich mit einer ehrlichen Einschätzung zurück."
       }
     },
     {
@@ -354,7 +438,7 @@
       "name": "Sind die Möbel restauriert?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Das ist unterschiedlich: Viele Stücke bewahren wir bewusst mit ihrer gewachsenen, originalen Patina, andere restaurieren wir fachgerecht für den täglichen Gebrauch. Auf Wunsch restaurieren wir auch einzelne Stücke gezielt für Sie. Den jeweiligen Zustand nennen wir Ihnen immer transparent."
+        "text": "Das ist unterschiedlich: Viele Stücke bewahre ich bewusst mit ihrer gewachsenen, originalen Patina, andere restauriere ich fachgerecht für den täglichen Gebrauch. Auf Wunsch restauriere ich auch einzelne Stücke gezielt für Sie. Den jeweiligen Zustand nenne ich Ihnen immer offen."
       }
     },
     {
@@ -362,7 +446,7 @@
       "name": "Kann ich die Möbel vor Ort besichtigen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, unsere Ausstellung am Uhlenhorster Weg 14 in Hamburg-Uhlenhorst ist Mi–Fr 15–18 Uhr und Sa 11–13 Uhr geöffnet, außerhalb dieser Zeiten gerne nach Vereinbarung."
+        "text": "Ja, meine Ausstellung am Uhlenhorster Weg 14 in Hamburg-Uhlenhorst ist Mi–Fr 15–18 Uhr und Sa 11–13 Uhr geöffnet, außerhalb dieser Zeiten gerne nach Vereinbarung."
       }
     },
     {
@@ -370,7 +454,7 @@
       "name": "Liefern Sie die Möbel auch?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, wir organisieren auf Wunsch eine fachgerechte Spedition oder einen persönlichen Liefertermin – sprechen Sie uns einfach darauf an."
+        "text": "Ja, ich organisiere auf Wunsch eine fachgerechte Spedition oder einen persönlichen Liefertermin – sprechen Sie mich einfach darauf an."
       }
     },
     {
@@ -386,7 +470,7 @@
       "name": "Kann ich einzelne Stücke reservieren lassen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, rufen Sie uns an oder schreiben Sie uns per WhatsApp – wir halten Ihnen ein Stück für einen fairen Zeitraum zurück."
+        "text": "Ja, rufen Sie mich an oder schreiben Sie mir per WhatsApp – ich halte Ihnen ein Stück für einen fairen Zeitraum zurück."
       }
     }
   ]
@@ -431,8 +515,8 @@
 
       <!-- LEFT: Visit us -->
       <div class="contact-visit fade-up">
-        <span class="section-label">Besuchen Sie uns</span>
-        <h2>Unser Ausstellungsraum<br><em>in Hamburg</em></h2>
+        <span class="section-label">Besuchen Sie mich</span>
+        <h2>Mein Ausstellungsraum<br><em>in Hamburg</em></h2>
 
         <div class="contact-address-block">
           <strong>Ausstellung</strong>
@@ -482,7 +566,7 @@
 
       <!-- RIGHT: Contact options -->
       <div class="contact-reach fade-up delay-1">
-        <span class="section-label">Kontaktieren Sie uns</span>
+        <span class="section-label">Schreiben Sie mir</span>
         <h2>Persönlich &amp;<br><em>unkompliziert</em></h2>
 
         <div class="contact-cards">
@@ -543,7 +627,7 @@
 
         <div class="contact-note" style="margin-top: 28px;">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <p><strong>Ankauf:</strong> Haben Sie Antiquitäten zum Verkauf? Jon Steinmetz schaut sich Ihr Stück gerne persönlich an. Schicken Sie einfach ein paar Fotos per WhatsApp oder E-Mail.</p>
+          <p><strong>Ankauf:</strong> Haben Sie Antiquitäten zum Verkauf? Ich schaue mir Ihr Stück gerne persönlich an. Schicken Sie einfach ein paar Fotos per WhatsApp oder E-Mail.</p>
         </div>
       </div>
 
@@ -557,19 +641,19 @@
 
       <details class="faq-item">
         <summary>Kaufen Sie auch Antiquitäten an?</summary>
-        <p>Aktuell kaufen wir nur selten Möbelstücke an, eine Anfrage können Sie uns aber jederzeit stellen – gerne mit Fotos und Maßen, wir melden uns mit einer ehrlichen Einschätzung zurück.</p>
+        <p>Aktuell kaufe ich nur selten Möbelstücke an, eine Anfrage können Sie mir aber jederzeit stellen – gerne mit Fotos und Maßen, ich melde mich mit einer ehrlichen Einschätzung zurück.</p>
       </details>
       <details class="faq-item">
         <summary>Sind die Möbel restauriert?</summary>
-        <p>Das ist unterschiedlich: Viele Stücke bewahren wir bewusst mit ihrer gewachsenen, originalen Patina, andere restaurieren wir fachgerecht für den täglichen Gebrauch. Auf Wunsch restaurieren wir auch einzelne Stücke gezielt für Sie. Den jeweiligen Zustand nennen wir Ihnen immer transparent.</p>
+        <p>Das ist unterschiedlich: Viele Stücke bewahre ich bewusst mit ihrer gewachsenen, originalen Patina, andere restauriere ich fachgerecht für den täglichen Gebrauch. Auf Wunsch restauriere ich auch einzelne Stücke gezielt für Sie. Den jeweiligen Zustand nenne ich Ihnen immer offen.</p>
       </details>
       <details class="faq-item">
         <summary>Kann ich die Möbel vor Ort besichtigen?</summary>
-        <p>Ja, unsere Ausstellung am Uhlenhorster Weg 14 in Hamburg-Uhlenhorst ist Mi–Fr 15–18 Uhr und Sa 11–13 Uhr geöffnet, außerhalb dieser Zeiten gerne nach Vereinbarung.</p>
+        <p>Ja, meine Ausstellung am Uhlenhorster Weg 14 in Hamburg-Uhlenhorst ist Mi–Fr 15–18 Uhr und Sa 11–13 Uhr geöffnet, außerhalb dieser Zeiten gerne nach Vereinbarung.</p>
       </details>
       <details class="faq-item">
         <summary>Liefern Sie die Möbel auch?</summary>
-        <p>Ja, wir organisieren auf Wunsch eine fachgerechte Spedition oder einen persönlichen Liefertermin – sprechen Sie uns einfach darauf an.</p>
+        <p>Ja, ich organisiere auf Wunsch eine fachgerechte Spedition oder einen persönlichen Liefertermin – sprechen Sie mich einfach darauf an.</p>
       </details>
       <details class="faq-item">
         <summary>Was macht Biedermeiermöbel besonders wertvoll?</summary>
@@ -577,14 +661,14 @@
       </details>
       <details class="faq-item">
         <summary>Kann ich einzelne Stücke reservieren lassen?</summary>
-        <p>Ja, rufen Sie uns an oder schreiben Sie uns per WhatsApp – wir halten Ihnen ein Stück für einen fairen Zeitraum zurück.</p>
+        <p>Ja, rufen Sie mich an oder schreiben Sie mir per WhatsApp – ich halte Ihnen ein Stück für einen fairen Zeitraum zurück.</p>
       </details>
     </div>
   </section>
 
   <section class="cta-banner">
     <div class="cta-banner-inner fade-up">
-      <span class="cta-banner-eyebrow">Wir freuen uns auf Sie</span>
+      <span class="cta-banner-eyebrow">Ich freue mich auf Sie</span>
       <h2>Kommen Sie vorbei –<br><em>persönliche Beratung inklusive.</em></h2>
       <a href="https://wa.me/491724502387" target="_blank" rel="noopener" class="btn-gold-lg">Per WhatsApp anfragen</a>
     </div>
@@ -618,7 +702,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2024 Steinmetz Antiquitäten Hamburg.</p>
+      <p>&copy; Steinmetz Antiquitäten Hamburg.</p>
       <div class="footer-bottom-links"><a href="impressum">Impressum</a><a href="kontakt">Kontakt</a><a href="admin.html">Verwaltung</a></div>
     </div>
   </footer>

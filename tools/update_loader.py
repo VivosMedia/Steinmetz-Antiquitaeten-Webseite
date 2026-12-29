@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# STILLGELEGT: Ersetzt durch tools/build-seo.mjs (läuft automatisch bei jedem Build).
+# Dieses Skript würde aktuelle Titel, Texte und Produktdaten mit alten Ständen überschreiben.
+raise SystemExit("Stillgelegt – bitte tools/build-seo.mjs verwenden.")
+
 """Removes ALL existing dynamic-loader <script> blocks (there were duplicates
 from earlier runs) and inserts exactly one fresh copy from
 make_dynamic.LOADER_TEMPLATE before </body>, without touching anything else."""
